@@ -11,6 +11,8 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		39CCFC602EAA35D6007EACE0 /* de.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = de.lproj; sourceTree = "<group>"; };
+		39CCFC672EAA3796007EACE0 /* en.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = en.lproj; sourceTree = "<group>"; };
 		962908C82D6C4F300020C502 /* TraumJobs */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = TraumJobs; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -28,6 +30,8 @@
 		CE75F2302C8B14A4001AD0A3 = {
 			isa = PBXGroup;
 			children = (
+				39CCFC672EAA3796007EACE0 /* en.lproj */,
+				39CCFC602EAA35D6007EACE0 /* de.lproj */,
 				962908C82D6C4F300020C502 /* TraumJobs */,
 				CE75F23A2C8B14A4001AD0A3 /* Products */,
 			);
@@ -57,6 +61,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				39CCFC602EAA35D6007EACE0 /* de.lproj */,
+				39CCFC672EAA3796007EACE0 /* en.lproj */,
 				962908C82D6C4F300020C502 /* TraumJobs */,
 			);
 			name = TraumJobs;
@@ -86,6 +92,7 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
 			);
 			mainGroup = CE75F2302C8B14A4001AD0A3;
 			productRefGroup = CE75F23A2C8B14A4001AD0A3 /* Products */;
