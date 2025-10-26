@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct JobsView: View {
     @Query(sort: \Job.title) private var jobs: [Job]
@@ -23,11 +23,14 @@ struct JobsView: View {
                     Button {
                         showingAddJob = true
                     } label: {
-                        Label("Ersten Job hinzufügen", systemImage: "plus.circle.fill")
-                            .font(.headline)
-                            .padding()
-                            .background(Color.blue.opacity(0.15))
-                            .cornerRadius(12)
+                        Label(
+                            "Ersten Job hinzufügen",
+                            systemImage: "plus.circle.fill"
+                        )
+                        .font(.headline)
+                        .padding()
+                        .background(Color.blue.opacity(0.15))
+                        .cornerRadius(12)
                     }
                 }
                 .padding()
@@ -46,7 +49,9 @@ struct JobsView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 50, height: 50)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .clipShape(
+                                        RoundedRectangle(cornerRadius: 10)
+                                    )
                                     .shadow(radius: 2)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(job.title)
@@ -67,8 +72,12 @@ struct JobsView: View {
                             Button {
                                 toggleFavorite(job)
                             } label: {
-                                Label(job.isFavorite ? "Favorit entfernen" : "Favorit",
-                                      systemImage: job.isFavorite ? "star.slash.fill" : "star.fill")
+                                Label(
+                                    job.isFavorite
+                                        ? "Favorit entfernen" : "Favorit",
+                                    systemImage: job.isFavorite
+                                        ? "star.slash.fill" : "star.fill"
+                                )
                             }
                             .tint(.yellow)
 
@@ -110,4 +119,3 @@ struct JobsView: View {
         try? context.save()
     }
 }
-

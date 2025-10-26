@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct JobDetailView: View {
     @Environment(\.modelContext) private var context
@@ -14,7 +14,7 @@ struct JobDetailView: View {
                     .scaledToFit()
                     .frame(height: 180)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
-                
+
                 VStack(alignment: .leading, spacing: 8) {
                     Text(job.title)
                         .font(.title.bold())
@@ -25,7 +25,7 @@ struct JobDetailView: View {
                         .font(.headline)
                 }
                 .padding()
-                
+
                 if !job.skills.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Fähigkeiten")
@@ -46,17 +46,23 @@ struct JobDetailView: View {
                     }
                     .padding(.horizontal)
                 }
-                
+
                 Button {
                     job.isFavorite.toggle()
                     try? context.save()
                 } label: {
-                    Label(job.isFavorite ? "Favorit entfernen" : "Als Favorit markieren",
-                          systemImage: job.isFavorite ? "star.slash.fill" : "star.fill")
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(job.isFavorite ? Color.gray.opacity(0.2) : .yellow)
-                        .cornerRadius(12)
+                    Label(
+                        job.isFavorite
+                            ? "Favorit entfernen" : "Als Favorit markieren",
+                        systemImage: job.isFavorite
+                            ? "star.slash.fill" : "star.fill"
+                    )
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(
+                        job.isFavorite ? Color.gray.opacity(0.2) : .yellow
+                    )
+                    .cornerRadius(12)
                 }
 
                 Button(role: .destructive) {
@@ -80,4 +86,3 @@ struct JobDetailView: View {
         dismiss()
     }
 }
-

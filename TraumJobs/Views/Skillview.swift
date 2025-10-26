@@ -1,11 +1,11 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 // MARK: - 🧠 SkillsView
 struct SkillsView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Skill.title) private var skills: [Skill]
-    
+
     @State private var newSkillTitle = ""
     @State private var showingAddSkill = false
 
@@ -25,7 +25,10 @@ struct SkillsView: View {
                     Button {
                         showingAddSkill = true
                     } label: {
-                        Label("Skill hinzufügen", systemImage: "plus.circle.fill")
+                        Label(
+                            "Skill hinzufügen",
+                            systemImage: "plus.circle.fill"
+                        )
                     }
                 }
             }
@@ -34,9 +37,11 @@ struct SkillsView: View {
                 Button("Speichern") { addSkill() }
                 Button("Abbrechen", role: .cancel) {}
             } message: {
-                Text("Gib den Namen der Fähigkeit ein, die du speichern möchtest.")
+                Text(
+                    "Gib den Namen der Fähigkeit ein, die du speichern möchtest."
+                )
             }
-            .onAppear(perform: ensureDefaultSkills) // 🔹 Skills automatisch anlegen
+            .onAppear(perform: ensureDefaultSkills)  // 🔹 Skills automatisch anlegen
         }
     }
 
@@ -59,7 +64,7 @@ struct SkillsView: View {
 
     // MARK: - 🧩 Standard-Skills initialisieren
     private func ensureDefaultSkills() {
-        guard skills.isEmpty else { return } // nur, wenn leer
+        guard skills.isEmpty else { return }  // nur, wenn leer
 
         let defaultSkills = [
             "Teamarbeit",
@@ -71,7 +76,7 @@ struct SkillsView: View {
             "Problemlösung",
             "Kreativität",
             "Empathie",
-            "Analytisches Denken"
+            "Analytisches Denken",
         ].map { Skill(title: $0) }
 
         defaultSkills.forEach { context.insert($0) }

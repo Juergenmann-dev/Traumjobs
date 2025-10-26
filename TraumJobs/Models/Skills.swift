@@ -5,7 +5,7 @@ import SwiftData
 final class Skill: Identifiable {
     var id: UUID
     var title: String
-    var jobs: [Job]   // Beziehung zu Job
+    var jobs: [Job]  // Beziehung zu Job
 
     init(title: String, jobs: [Job] = []) {
         self.id = UUID()

@@ -1,22 +1,22 @@
-import SwiftUI
-import SwiftData
 import PhotosUI
+import SwiftData
+import SwiftUI
 
 struct JobAddView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    
+
     // MARK: - Job-Daten
     @State private var title = ""
     @State private var jobDescription = ""
     @State private var salary = ""
     @State private var selectedImage: UIImage?
     @State private var showImagePicker = false
-    
+
     // MARK: - Skills
     @Query(sort: \Skill.title) private var skills: [Skill]
     @State private var selectedSkills: Set<Skill> = []
-    @State private var showSkillSheet = false   // für Mehrfachauswahl
+    @State private var showSkillSheet = false  // für Mehrfachauswahl
 
     var body: some View {
         NavigationStack {
@@ -28,7 +28,7 @@ struct JobAddView: View {
                     TextField("Gehalt (€)", text: $salary)
                         .keyboardType(.decimalPad)
                 }
-                
+
                 // MARK: - Bildauswahl
                 Section("Bild") {
                     if let selectedImage {
@@ -43,7 +43,7 @@ struct JobAddView: View {
                         showImagePicker = true
                     }
                 }
-                
+
                 // MARK: - Skills-Auswahl
                 Section("Fähigkeiten (Skills)") {
                     if selectedSkills.isEmpty {
@@ -52,7 +52,8 @@ struct JobAddView: View {
                     } else {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack {
-                                ForEach(Array(selectedSkills), id: \.id) { skill in
+                                ForEach(Array(selectedSkills), id: \.id) {
+                                    skill in
                                     Text(skill.title)
                                         .padding(.horizontal, 10)
                                         .padding(.vertical, 6)
@@ -62,7 +63,7 @@ struct JobAddView: View {
                             }
                         }
                     }
-                    
+
                     Button("Skills auswählen") {
                         showSkillSheet = true
                     }
@@ -85,11 +86,14 @@ struct JobAddView: View {
                 ImagePicker(image: $selectedImage)
             }
             .sheet(isPresented: $showSkillSheet) {
-                SkillSelectionSheet(skills: skills, selectedSkills: $selectedSkills)
+                SkillSelectionSheet(
+                    skills: skills,
+                    selectedSkills: $selectedSkills
+                )
             }
         }
     }
-    
+
     // MARK: - 💾 Job speichern
     private func saveJob() {
         let newJob = Job(
@@ -110,7 +114,7 @@ struct SkillSelectionSheet: View {
     let skills: [Skill]
     @Binding var selectedSkills: Set<Skill>
     @Environment(\.dismiss) private var dismiss
-    
+
     var body: some View {
         NavigationStack {
             List(skills) { skill in
@@ -135,7 +139,7 @@ struct SkillSelectionSheet: View {
             }
         }
     }
-    
+
     private func toggleSkill(_ skill: Skill) {
         if selectedSkills.contains(skill) {
             selectedSkills.remove(skill)
@@ -144,4 +148,3 @@ struct SkillSelectionSheet: View {
         }
     }
 }
-

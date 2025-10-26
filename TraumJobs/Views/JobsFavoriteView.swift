@@ -1,9 +1,11 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct JobsFavoriteView: View {
-    @Query(filter: #Predicate<Job> { $0.isFavorite == true },
-           sort: \.title) private var favoriteJobs: [Job]
+    @Query(
+        filter: #Predicate<Job> { $0.isFavorite == true },
+        sort: \.title
+    ) private var favoriteJobs: [Job]
     @Environment(\.modelContext) private var context
     @State private var selectedJob: Job?
 
@@ -33,7 +35,9 @@ struct JobsFavoriteView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 50, height: 50)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .clipShape(
+                                        RoundedRectangle(cornerRadius: 10)
+                                    )
                                     .shadow(radius: 2)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(job.title)
